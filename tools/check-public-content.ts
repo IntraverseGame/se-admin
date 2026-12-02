@@ -6,7 +6,6 @@
 // finding. `pnpm check:public` runs --all; CI runs it too.
 
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import {
@@ -14,6 +13,7 @@ import {
   validateAllowlist,
 } from "./public-content-allowlist.ts";
 import { type Finding, scanFile } from "./public-content.ts";
+import { readRegularFile } from "./read-regular-file.ts";
 import { repositoryRoot } from "./workspace.ts";
 
 const git = (cwd: string, args: string[]): Buffer =>
@@ -59,14 +59,15 @@ const main = (): number => {
       ? nulList(git(cwd, ["ls-files", "-co", "--exclude-standard", "-z"]))
       : argv.filter(argument => !argument.startsWith("--"));
     for (const path of paths) {
-      const absolute = join(cwd, path);
-      if (!statSync(absolute, { throwIfNoEntry: false })?.isFile()) {
+      // One open, one fstat, one read: no gap between the check and the use.
+      const bytes = readRegularFile(join(cwd, path), { followSymlinks: true });
+      if (bytes === undefined) {
         // A symlink to a directory (the agent adapters) holds nothing of its own.
         if (all) continue;
         console.error(`${path}: not a file (check the path)`);
         return 1;
       }
-      findings.push(...scanFile(path, readFileSync(absolute), allowlist));
+      findings.push(...scanFile(path, bytes, allowlist));
       scanned += 1;
     }
   }

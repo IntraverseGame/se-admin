@@ -5,6 +5,7 @@
 // matched text.
 
 import { extraNeverAllowed, extraRules } from "./public-content-extra-rules.ts";
+import { hostRules } from "./public-content-host-rules.ts";
 
 export type ContentRule = {
   readonly id: string;
@@ -180,23 +181,7 @@ const baseRules: readonly ContentRule[] = [
     pattern:
       /\b(?:(?:aws[_ -]?)?account[_ -]?id|zone[_ -]?id|aws[_ -]?account)\b["']?\s{0,4}[:=]\s{0,4}["']?(?:\d{12}|[0-9a-f]{32})\b/iu,
   },
-  {
-    id: "cloud-resource-hostname",
-    description: "a cloud resource hostname",
-    pattern:
-      /\b[a-z0-9-]{1,63}\.(?:[a-z0-9-]{1,63}\.){0,6}(?:amazonaws\.com|cloudfront\.net)\b/iu,
-  },
-  {
-    id: "edge-platform-hostname",
-    description: "a deployment hostname (Pages, Workers)",
-    pattern:
-      /\b[a-z0-9-]{1,63}\.(?:[a-z0-9-]{1,63}\.){0,6}(?:pages|workers)\.dev\b/iu,
-  },
-  {
-    id: "organization-hostname",
-    description: "a hostname of the organization's own domains",
-    pattern: /\b(?:[a-z0-9-]{1,63}\.){0,6}intraverse\.io\b/iu,
-  },
+  ...hostRules,
   {
     id: "internal-hostname",
     description: "an internal hostname",

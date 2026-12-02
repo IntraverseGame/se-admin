@@ -140,7 +140,8 @@ describe("index.html", () => {
   const html = readFileSync(join(import.meta.dirname, "index.html"), "utf8");
 
   it("has no inline script, inline style, or event handler", () => {
-    for (const match of html.matchAll(/<script\b[^>]*>/g)) {
+    // Tag names are case-insensitive in HTML: <SCRIPT> is a script too.
+    for (const match of html.matchAll(/<script\b[^>]*>/gi)) {
       expect(match[0]).toMatch(/\bsrc=/);
     }
     expect(html).not.toMatch(/<style\b/i);

@@ -251,12 +251,20 @@ describe("workflow rules: closed by default", () => {
   });
 
   it("reads a job whose keys sit deeper than two spaces and a step whose run: is a block", () => {
-    const text = good
-      .replace("jobs:\n  lint:", "jobs:\n  lint:")
-      .replace(
-        "      - run: pnpm run lint",
-        "      - name: x\n        run: |\n          echo one\n        env:\n          Y: ${{ github.sha }}",
-      );
-    expect(messages(text)).toEqual([]);
+    const blockRun = good.replace(
+      "      - run: pnpm run lint",
+      "      - name: x\n        run: |\n          echo one\n        env:\n          Y: ${{ github.sha }}",
+    );
+    const [head = "", jobs = ""] = blockRun.split("jobs:\n");
+    // The whole jobs block sits two spaces deeper: job names at four spaces.
+    const deeper = `${head}jobs:\n${jobs.replaceAll(/^(?=.)/gmu, "  ")}`;
+    expect(deeper).not.toBe(blockRun);
+    expect(deeper).toContain("\n    lint:\n      runs-on:");
+    expect(messages(deeper)).toEqual([]);
+    // Read, not skipped: a violation at the deeper indent is still found.
+    expect(
+      messages(deeper.replace(`actions/checkout@${SHA}`, "actions/checkout@v4"))
+        .length,
+    ).toBeGreaterThan(0);
   });
 });
