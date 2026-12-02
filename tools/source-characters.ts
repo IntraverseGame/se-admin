@@ -31,9 +31,9 @@
 // that name is checked as text when its bytes are valid UTF-8 with no NUL, which
 // no real image, font, archive or module is.
 
-import { lstatSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { readRegularFile } from "./read-regular-file.ts";
 import { portabilityProblems } from "./source-characters-names.ts";
 import {
   BOM,
@@ -203,15 +203,10 @@ export const checkFileCharacters = (
   used: CharacterUsage,
 ): CharacterFinding[] => {
   const findings = checkFileName(path);
-  const full = join(root, path);
-  let stats;
-  try {
-    stats = lstatSync(full);
-  } catch {
-    return findings;
-  }
-  if (!stats.isFile()) return findings;
-  const bytes = readFileSync(full);
+  // One open, one fstat, one read, and a symlink is not followed: a path that is
+  // not a regular file (missing, a directory, a link) holds no text of its own.
+  const bytes = readRegularFile(join(root, path), { followSymlinks: false });
+  if (bytes === undefined) return findings;
   // A binary name is a claim, not a fact: a file with that name whose bytes are
   // valid UTF-8 with no NUL is text, so it is checked as text. A real image,
   // font, archive or module has a NUL or bytes no UTF-8 text holds.
