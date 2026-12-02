@@ -1,0 +1,29 @@
+name: Set up the toolchain
+description: >-
+  Install the pinned pnpm and Node and install the dependencies from the
+  lockfile with lifecycle scripts off. Run actions/checkout first.
+inputs:
+  cache:
+    description: >-
+      "true" (the default) turns on the pnpm store cache. A job that produces
+      something to publish passes "false": it restores nothing from a cache.
+      wireit's task cache is off in every workflow (WIREIT_CACHE=none), so no
+      wireit cache helper runs.
+    required: false
+    default: "true"
+runs:
+  using: composite
+  steps:
+    # The version comes from the "packageManager" field of package.json.
+    - name: Install pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - name: Install Node
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .node-version
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+    # --ignore-scripts: no lifecycle script runs, a workspace project's own
+    # included (allowBuilds covers dependencies only). Nothing in CI needs one.
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile --ignore-scripts

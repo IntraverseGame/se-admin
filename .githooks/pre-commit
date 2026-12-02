@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Refuses a commit that stages secrets, internal hostnames, personal data, local
+# paths, or files that never belong in this public repository (specs/security.md,
+# ADR-004). Installed with `pnpm hooks` (core.hooksPath); tested by
+# tools/pre-commit-hook.test.ts. It reads the staged content from the index, so
+# an unstaged edit cannot hide a staged secret. Uses Node's built-in type
+# stripping: no install is needed for the hook to work.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+exec node --no-warnings "$here/../tools/check-public-content.ts" --staged

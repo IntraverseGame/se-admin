@@ -1,0 +1,43 @@
+# Code owners for se-admin: one code owner, a repository admin. GitHub requests
+# their review on every pull request, and the `main` ruleset requires a code
+# owner's approval. On a pull request the code owner authors, no one else can
+# give that review, so its merge relies on the repository-admin bypass. The last
+# matching pattern wins.
+#
+# Paths that can reach the supply chain, a credential, a security control, or the
+# agents' instructions are listed explicitly, even though the owner is the same
+# as the default, so that none of them is left to the default silently.
+
+*                              @mimshins
+
+/.github/                      @mimshins
+/.githooks/                    @mimshins
+/.ai/                          @mimshins
+/.claude/                      @mimshins
+/.opencode/                    @mimshins
+/.omp/                         @mimshins
+/.agents/                      @mimshins
+/AGENTS.md                     @mimshins
+/CLAUDE.md                     @mimshins
+/package.json                  @mimshins
+/pnpm-lock.yaml                @mimshins
+/pnpm-workspace.yaml           @mimshins
+/.node-version                 @mimshins
+/tools/                        @mimshins
+/headers.ts                    @mimshins
+/vite.config.ts                @mimshins
+/vitest.config.ts              @mimshins
+/index.html                    @mimshins
+/public/                       @mimshins
+/functions/                    @mimshins
+/.oxlintrc.json                @mimshins
+/stylelint.config.mjs          @mimshins
+/.gitignore                    @mimshins
+/.gitattributes                @mimshins
+/specs/                        @mimshins
+/decisions/                    @mimshins
+/runbook/                      @mimshins
+/DESIGN.md                     @mimshins
+/SECURITY.md                   @mimshins
+/CODE_OF_CONDUCT.md            @mimshins
+/LICENSE                       @mimshins

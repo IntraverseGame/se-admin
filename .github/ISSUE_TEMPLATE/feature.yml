@@ -1,0 +1,55 @@
+name: Feature or proposal
+description: Propose a feature, a page, a component, or a change.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. Describe the need, not private details: no
+        secrets, internal URLs, backend internals, or personal data. New behavior
+        starts as a spec; a hard-to-reverse choice becomes an ADR.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What a member of staff cannot do or finds hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description:
+        What should exist, in plain terms. Sketches are welcome (synthetic data
+        only).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Design system or component
+        - Page or feature
+        - Security hardening
+        - Tooling or CI
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: hygiene
+    attributes:
+      label: Checks
+      options:
+        - label:
+            This contains no secrets, internal URLs, backend internals, or
+            personal data.
+          required: true

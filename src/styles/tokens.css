@@ -1,0 +1,130 @@
+/*
+ * Design tokens (specs/design-system/tokens.md). The only file that may hold a
+ * colour literal (hex, rgb, hsl, oklch): `pnpm check:design` and stylelint
+ * refuse one anywhere else. Light is :root, dark is .dark; a token exists in
+ * both. The values follow the "warm paper" look of the Lighten dashboard.
+ */
+:root {
+  --radius: 0.625rem;
+  --pad: 1rem;
+  --gap: 0.75rem;
+
+  --background: #f1f0ec;
+  --surface: #f8f7f4;
+  --foreground: #1c1b19;
+  --card: #fcfbf9;
+  --card-foreground: #1c1b19;
+  --popover: #fdfcfb;
+  --popover-foreground: #1c1b19;
+  --primary: #1c1b19;
+  --primary-foreground: #fdfcfb;
+  --secondary: #efede9;
+  --secondary-foreground: #1c1b19;
+  --muted: #eeece8;
+  --muted-foreground: #6f6b65;
+  --subtle-foreground: #8a857e;
+  --accent: #edebe7;
+  --accent-foreground: #1c1b19;
+  --destructive: #d23f3f;
+  --success: #23885a;
+  --warning: #a86f06;
+  --info: #3266d1;
+  --border: #e8e5e0;
+  --input: #e1ded8;
+  --ring: #8a857e;
+
+  --mint: #c4e8d2;
+  --green-soft: #84d0a5;
+  --green: #3ca66c;
+  --orange: #e8853b;
+  --yellow: #e8bd2a;
+  --red: #e2474e;
+  --violet: #7454d8;
+  --track: #dedbd5;
+
+  --chart-1: var(--green);
+  --chart-2: var(--orange);
+  --chart-3: #1c1b19;
+  --chart-4: var(--yellow);
+  --chart-5: var(--violet);
+
+  --tone-green: #e5f4eb;
+  --tone-green-foreground: #1d7346;
+  --tone-amber: #fbf0d6;
+  --tone-amber-foreground: #855300;
+  --tone-red: #fbe7e6;
+  --tone-red-foreground: #b2302f;
+  --tone-blue: #e8effc;
+  --tone-blue-foreground: #2a56b4;
+  --tone-violet: #efeafc;
+  --tone-violet-foreground: #5b3cc0;
+  --tone-gray: #efede9;
+  --tone-gray-foreground: #57534d;
+
+  --sidebar: var(--surface);
+  --sidebar-foreground: #1c1b19;
+  --sidebar-primary: #1c1b19;
+  --sidebar-primary-foreground: #fdfcfb;
+  --sidebar-accent: #edebe6;
+  --sidebar-accent-foreground: #1c1b19;
+  --sidebar-border: #e8e5e0;
+  --sidebar-ring: #8a857e;
+}
+
+.dark {
+  --background: #0f0f0e;
+  --surface: #161514;
+  --foreground: #edebe7;
+  --card: #1b1a19;
+  --card-foreground: #edebe7;
+  --popover: #201f1d;
+  --popover-foreground: #edebe7;
+  --primary: #edebe7;
+  --primary-foreground: #161514;
+  --secondary: #252422;
+  --secondary-foreground: #edebe7;
+  --muted: #252422;
+  --muted-foreground: #a6a19a;
+  --subtle-foreground: #8d8881;
+  --accent: #2a2927;
+  --accent-foreground: #edebe7;
+  --destructive: #f07470;
+  --success: #5fcf92;
+  --warning: #eec05a;
+  --info: #84a8f2;
+  --border: #292826;
+  --input: #34322f;
+  --ring: #8d8881;
+
+  --mint: #1f4a33;
+  --green-soft: #2f7c52;
+  --green: #4fc283;
+  --orange: #f0954f;
+  --yellow: #eec443;
+  --red: #f06a6f;
+  --violet: #9a80ee;
+  --track: #353330;
+
+  --chart-3: #edebe7;
+
+  --tone-green: #4fc28324;
+  --tone-green-foreground: #7fd9a7;
+  --tone-amber: #eec44324;
+  --tone-amber-foreground: #f0cd6e;
+  --tone-red: #f06a6f24;
+  --tone-red-foreground: #f59a9c;
+  --tone-blue: #84a8f224;
+  --tone-blue-foreground: #a9c2f6;
+  --tone-violet: #9a80ee29;
+  --tone-violet-foreground: #bba9f5;
+  --tone-gray: #ffffff12;
+  --tone-gray-foreground: #c2bdb6;
+
+  --sidebar-foreground: #edebe7;
+  --sidebar-primary: #edebe7;
+  --sidebar-primary-foreground: #161514;
+  --sidebar-accent: #252422;
+  --sidebar-accent-foreground: #edebe7;
+  --sidebar-border: #292826;
+  --sidebar-ring: #8d8881;
+}

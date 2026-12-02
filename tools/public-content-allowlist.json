@@ -1,0 +1,10 @@
+{
+  "$comment": "Path-level exceptions to the public-content rules. Each needs a rule, an exact path (or a prefix ending in /), and a reason. Reviewed by the code owner; prefer an inline `public-content: allow <rule> -- <reason>` marker for a single line. Never allow a secret rule.",
+  "entries": [
+    {
+      "rule": "internal-hostname",
+      "path": "tools/public-content-rules.ts",
+      "reason": "The rule's own pattern spells the suffixes it refuses."
+    }
+  ]
+}

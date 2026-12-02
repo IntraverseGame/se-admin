@@ -1,0 +1,7 @@
+[
+  {
+    "file": "src/app/router.tsx",
+    "rule": "typescript/consistent-type-definitions",
+    "reason": "TanStack Router types its links by merging into an interface named Register; a type alias cannot be merged."
+  }
+]

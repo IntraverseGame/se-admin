@@ -1,0 +1,180 @@
+{
+  "script:dev": {
+    "command": "vite",
+    "reason": "The Vite dev server, local only (the server binds to 127.0.0.1, see vite.config.ts)."
+  },
+  "script:preview": {
+    "command": "vite preview",
+    "reason": "Serves the built bundle with the security headers, to check them in a real browser."
+  },
+  "script:check": {
+    "command": "wireit",
+    "reason": "The whole gate: wireit runs the task graph declared under \"wireit\"."
+  },
+  "script:build": {
+    "command": "wireit",
+    "reason": "The production build: wireit runs the build task."
+  },
+  "script:lint": {
+    "command": "wireit",
+    "reason": "Lint: wireit runs lint:ts and lint:css."
+  },
+  "script:lint:ts": {
+    "command": "wireit",
+    "reason": "Wireit runs the lint:ts task (the TypeScript linter and the source-hygiene check)."
+  },
+  "script:lint:css": {
+    "command": "wireit",
+    "reason": "Wireit runs the lint:css task."
+  },
+  "script:format": {
+    "command": "wireit",
+    "reason": "Wireit runs the format task (the one script that writes files)."
+  },
+  "script:format:check": {
+    "command": "wireit",
+    "reason": "Wireit runs the format:check task."
+  },
+  "script:typecheck": {
+    "command": "wireit",
+    "reason": "Wireit runs the typecheck tasks."
+  },
+  "script:typecheck:app": {
+    "command": "wireit",
+    "reason": "Wireit runs the typecheck:app task."
+  },
+  "script:typecheck:tools": {
+    "command": "wireit",
+    "reason": "Wireit runs the typecheck:tools task."
+  },
+  "script:test": {
+    "command": "wireit",
+    "reason": "Wireit runs the test tasks."
+  },
+  "script:test:app": {
+    "command": "wireit",
+    "reason": "Wireit runs the test:app task."
+  },
+  "script:test:tools": {
+    "command": "wireit",
+    "reason": "Wireit runs the test:tools task."
+  },
+  "script:check:deps": {
+    "command": "wireit",
+    "reason": "Wireit runs the dependency allow-list check."
+  },
+  "script:check:public": {
+    "command": "wireit",
+    "reason": "Wireit runs the public-content scan over the whole tree."
+  },
+  "script:check:workflows": {
+    "command": "wireit",
+    "reason": "Wireit runs the workflow lint."
+  },
+  "script:check:design": {
+    "command": "wireit",
+    "reason": "Wireit runs the design-rules gate."
+  },
+  "script:check:headers": {
+    "command": "wireit",
+    "reason": "Wireit runs the built-output and headers check."
+  },
+  "script:audit": {
+    "command": "pnpm audit",
+    "reason": "A read-only vulnerability audit of the lockfile; no flag that fixes or writes."
+  },
+  "script:clean:cache": {
+    "command": "find . -name .wireit -type d -not -path '*/node_modules/*' -prune -exec rm -rf {} +",
+    "reason": "Removes the wireit caches and nothing else (find .wireit folders, rm -rf)."
+  },
+  "script:hooks": {
+    "command": "git config core.hooksPath .githooks",
+    "reason": "Points git at the tracked hooks folder, once per clone."
+  },
+  "wireit:build": {
+    "command": "vite build",
+    "reason": "The production build; the output is dist and the _headers file (headers.ts)."
+  },
+  "wireit:format": {
+    "command": "oxfmt --write .",
+    "reason": "Formats the tree with the pinned formatter; the one script that writes files."
+  },
+  "wireit:format:check": {
+    "command": "oxfmt --check .",
+    "reason": "Checks the formatting of the whole tree without writing."
+  },
+  "wireit:lint:ts": {
+    "command": "oxlint -c .oxlintrc.json --no-ignore src tools public headers.ts headers.test.ts vite.config.ts vitest.config.ts vitest.setup.ts stylelint.config.mjs && tsx tools/check-source-hygiene.ts",
+    "reason": "oxlint with the pinned configuration, --no-ignore, over every lint root, then the source-hygiene check; a flag edited here can switch the security rules off."
+  },
+  "wireit:lint:css": {
+    "command": "stylelint --allow-empty-input --ignore-path .gitignore \"**/*.css\"",
+    "reason": "stylelint over every style sheet with the repository configuration; nothing excluded but what .gitignore names."
+  },
+  "wireit:typecheck:app": {
+    "command": "tsc -p tsconfig.json",
+    "reason": "tsc over the app project with the shared base configuration."
+  },
+  "wireit:typecheck:tools": {
+    "command": "tsc -p tsconfig.tools.json",
+    "reason": "tsc over the tools project with the shared base configuration."
+  },
+  "wireit:test:app": {
+    "command": "vitest run --project app",
+    "reason": "vitest for the app project (jsdom)."
+  },
+  "wireit:test:tools": {
+    "command": "vitest run --project tools",
+    "reason": "vitest for the tools project (node): the tests of every gate."
+  },
+  "wireit:check:deps": {
+    "command": "tsx tools/check-dependency-allowlist.ts",
+    "reason": "The dependency allow-list, lockfile, workspace-setting and script checks (ADR-001)."
+  },
+  "wireit:check:public": {
+    "command": "tsx tools/check-public-content.ts --all",
+    "reason": "The public-content scan over the whole tree (ADR-004)."
+  },
+  "wireit:check:workflows": {
+    "command": "tsx tools/check-workflows.ts",
+    "reason": "The workflow lint over .github/."
+  },
+  "wireit:check:design": {
+    "command": "tsx tools/check-design-rules.ts",
+    "reason": "The design-rules gate: tokens only."
+  },
+  "wireit:check:headers": {
+    "command": "tsx tools/check-headers.ts",
+    "reason": "Inspects the built output against headers.ts."
+  },
+  "deps:check": {
+    "dependencies": [
+      "format:check",
+      "lint",
+      "typecheck",
+      "test",
+      "check:deps",
+      "check:public",
+      "check:workflows",
+      "check:design",
+      "check:headers"
+    ],
+    "reason": "Every gate the CI runs: dropping one from this list drops the gate."
+  },
+  "deps:lint": {
+    "dependencies": ["lint:ts", "lint:css"],
+    "reason": "Both linters."
+  },
+  "deps:typecheck": {
+    "dependencies": ["typecheck:app", "typecheck:tools"],
+    "reason": "Both type checks."
+  },
+  "deps:test": {
+    "dependencies": ["test:app", "test:tools"],
+    "reason": "Both test projects."
+  },
+  "deps:check:headers": {
+    "dependencies": ["build"],
+    "reason": "The headers check inspects the output of a fresh build."
+  }
+}

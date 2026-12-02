@@ -1,0 +1,79 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.wireit/
+.vite/
+
+# Logs and reports
+*.log
+npm-debug.log*
+pnpm-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Secrets and credentials: never committed (specs/security.md). Only an
+# `.env.example` with names and no values may be tracked.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+.npmrc.local
+.netrc
+.aws/
+.ssh/
+credentials*.json
+service-account*.json
+secrets.*
+*.secret
+*.secrets
+*.env
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.p8
+
+# Network captures and dumps can hold cookies and tokens
+*.har
+*.pcap
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Security audit output: findings may describe unreleased vulnerabilities and
+# never leave the machine (.ai/skills/security-audit)
+.audit/
+
+# Local agent and editor state
+.claude/settings.local.json
+.claude/worktrees/
+.claude/projects/
+.opencode/node_modules/
+.omp/state/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch
+tmp/
+.scratch/
+.cache/
+.stylelintcache
+.eslintcache
+
+# Vitest reporter output (it records absolute local paths)
+.vitest/

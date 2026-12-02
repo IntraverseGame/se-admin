@@ -1,0 +1,333 @@
+{
+  "name": "se-admin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The SuperEngine staff admin panel: a React single-page app built by Vite into a static bundle.",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "check": "wireit",
+    "build": "wireit",
+    "lint": "wireit",
+    "lint:ts": "wireit",
+    "lint:css": "wireit",
+    "format": "wireit",
+    "format:check": "wireit",
+    "typecheck": "wireit",
+    "typecheck:app": "wireit",
+    "typecheck:tools": "wireit",
+    "test": "wireit",
+    "test:app": "wireit",
+    "test:tools": "wireit",
+    "check:deps": "wireit",
+    "check:public": "wireit",
+    "check:workflows": "wireit",
+    "check:design": "wireit",
+    "check:headers": "wireit",
+    "audit": "pnpm audit",
+    "clean:cache": "find . -name .wireit -type d -not -path '*/node_modules/*' -prune -exec rm -rf {} +",
+    "hooks": "git config core.hooksPath .githooks"
+  },
+  "wireit": {
+    "check": {
+      "dependencies": [
+        "format:check",
+        "lint",
+        "typecheck",
+        "test",
+        "check:deps",
+        "check:public",
+        "check:workflows",
+        "check:design",
+        "check:headers"
+      ]
+    },
+    "build": {
+      "command": "vite build",
+      "env": {
+        "NODE_ENV": {
+          "external": true
+        }
+      },
+      "files": [
+        "index.html",
+        "public/**",
+        "src/**",
+        "!src/**/*.test.ts",
+        "!src/**/*.test.tsx",
+        "headers.ts",
+        "vite.config.ts",
+        "tsconfig.json",
+        "tsconfig.base.json",
+        "package.json",
+        "pnpm-workspace.yaml"
+      ],
+      "output": [
+        "dist/**"
+      ],
+      "clean": "if-file-deleted",
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "format": {
+      "command": "oxfmt --write ."
+    },
+    "format:check": {
+      "command": "oxfmt --check .",
+      "files": [
+        "**/*",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.wireit/**",
+        "!**/.audit/**",
+        "!pnpm-lock.yaml"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "lint": {
+      "dependencies": [
+        "lint:ts",
+        "lint:css"
+      ]
+    },
+    "lint:ts": {
+      "command": "oxlint -c .oxlintrc.json --no-ignore src tools public headers.ts headers.test.ts vite.config.ts vitest.config.ts vitest.setup.ts stylelint.config.mjs && tsx tools/check-source-hygiene.ts",
+      "files": [
+        "**/*",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.wireit/**",
+        "!**/.audit/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "lint:css": {
+      "command": "stylelint --allow-empty-input --ignore-path .gitignore \"**/*.css\"",
+      "files": [
+        "**/*.css",
+        "stylelint.config.mjs",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.wireit/**",
+        "!**/.audit/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "typecheck": {
+      "dependencies": [
+        "typecheck:app",
+        "typecheck:tools"
+      ]
+    },
+    "typecheck:app": {
+      "command": "tsc -p tsconfig.json",
+      "files": [
+        "index.html",
+        "src/**",
+        "headers.ts",
+        "headers.test.ts",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "vitest.setup.ts",
+        "tsconfig.json",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "typecheck:tools": {
+      "command": "tsc -p tsconfig.tools.json",
+      "files": [
+        "tools/**",
+        "tsconfig.tools.json",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "test": {
+      "dependencies": [
+        "test:app",
+        "test:tools"
+      ]
+    },
+    "test:app": {
+      "command": "vitest run --project app",
+      "files": [
+        "index.html",
+        "public/**",
+        "src/**",
+        "headers.ts",
+        "headers.test.ts",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "vitest.setup.ts",
+        "tsconfig.json",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "test:tools": {
+      "command": "vitest run --project tools",
+      "files": [
+        "tools/**",
+        ".githooks/**",
+        ".github/**",
+        ".gitignore",
+        ".oxlintrc.json",
+        "stylelint.config.mjs",
+        "headers.ts",
+        "src/**",
+        "public/**",
+        "package.json",
+        "pnpm-workspace.yaml",
+        "vitest.config.ts",
+        "tsconfig*.json",
+        "specs/**",
+        "decisions/**",
+        ".ai/**",
+        "*.md"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:deps": {
+      "command": "tsx tools/check-dependency-allowlist.ts",
+      "files": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "tools/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.wireit/**",
+        "!**/.audit/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:public": {
+      "command": "tsx tools/check-public-content.ts --all",
+      "files": [
+        "**/*",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.wireit/**",
+        "!**/.audit/**",
+        "!pnpm-lock.yaml"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:workflows": {
+      "command": "tsx tools/check-workflows.ts",
+      "files": [
+        ".github/**",
+        "tools/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:design": {
+      "command": "tsx tools/check-design-rules.ts",
+      "files": [
+        "src/**",
+        "index.html",
+        "public/**",
+        "tools/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    "check:headers": {
+      "command": "tsx tools/check-headers.ts",
+      "dependencies": [
+        "build"
+      ],
+      "files": [
+        "tools/**",
+        "headers.ts",
+        "dist/**"
+      ],
+      "output": [],
+      "packageLocks": [
+        "pnpm-lock.yaml"
+      ]
+    }
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@tanstack/charts": "1.5.0",
+    "@tanstack/react-form": "1.33.5",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-table": "9.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.80.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "31.0.1",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "stylelint": "18.1.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1",
+    "wireit": "0.15.0"
+  },
+  "engines": {
+    "node": ">=24.20.0"
+  },
+  "packageManager": "pnpm@12.10.1+sha512.ba40a37eb1a370d60fea8c4cf1d364c13bcccef518e98ad2bcee954f539d38da37458e58261a3fa55e06523450ea0ffff9f497b135be41f2c15c1642bacace6c"
+}

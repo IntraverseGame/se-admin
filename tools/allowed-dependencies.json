@@ -1,0 +1,40 @@
+{
+  "$comment": "ADR-001: the only packages the repository may depend on. A new entry needs an ADR (skill: add-a-dependency).",
+  "runtime": [
+    "@base-ui/react",
+    "@fontsource-variable/geist",
+    "@fontsource-variable/geist-mono",
+    "@tanstack/charts",
+    "@tanstack/react-form",
+    "@tanstack/react-query",
+    "@tanstack/react-router",
+    "@tanstack/react-table",
+    "class-variance-authority",
+    "clsx",
+    "lucide-react",
+    "react",
+    "react-dom",
+    "tailwind-merge"
+  ],
+  "dev": [
+    "@tailwindcss/vite",
+    "@testing-library/jest-dom",
+    "@testing-library/react",
+    "@testing-library/user-event",
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "@vitejs/plugin-react",
+    "jsdom",
+    "oxfmt",
+    "oxlint",
+    "stylelint",
+    "tailwindcss",
+    "tsx",
+    "typescript",
+    "vite",
+    "vitest",
+    "wireit"
+  ],
+  "workspace": []
+}

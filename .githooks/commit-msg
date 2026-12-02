@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Refuses a commit message that credits an AI tool or an agent (a co-author
+# trailer, a "Generated with" line, an Anthropic noreply address): this
+# repository is public, and its history names only people. Installed with
+# `pnpm hooks` (core.hooksPath); tested by tools/commit-msg-hook.test.ts. The
+# same patterns run on a pull request's commits in CI (tools/check-commit-messages.ts),
+# because a client-side hook can be skipped.
+set -euo pipefail
+message_file="$1"
+# Drop only what git's cleanup drops for certain: the `git commit -v` diff below
+# the scissors line. Comment lines are checked too: `git commit -m` keeps a `#`
+# line in the message, so exempting it would be a way around the hook. A plain
+# assignment keeps sed's status, so set -e stops here on a read error. No pipe:
+# grep reads the whole message from a here-string, so no writer can be cut
+# short by SIGPIPE.
+message=$(sed -e '/^# -\{24\} >8 -\{24\}$/,$d' "$message_file")
+# Each word stands alone (\b on both sides), so a name or an address that only
+# contains one ("Haider", "Egpt") is not refused; `[bot]` has its own pattern,
+# since \b cannot come before `[`. Fail closed: grep's 0 is a match, 1 no
+# match, anything else an error.
+# Keep the lists in step with tools/commit-messages.ts (the CI twin).
+tools='claude|anthropic|openai|chatgpt|gpt|copilot|gemini|cursor|codex|aider|windsurf|devin|tabnine|kiro|junie|cline|replit|deepseek|grok|perplexity|mistral|llm|ai'
+verbs='generated|written|created|authored|drafted|co-authored|made|built|assisted|produced|composed|reviewed|suggested|refactored|rewritten|crafted|helped'
+trailers='signed-off|reviewed|assisted|generated|authored|created|written|suggested|tested|helped|developed|made'
+status=0
+grep -Ei \
+  -e "\\bco-authored-by[[:space:]]*:.{0,200}\\b($tools)\\b" \
+  -e '\bco-authored-by[[:space:]]*:.*\[bot\]' \
+  -e "\\b($trailers)-by[[:space:]]*:.{0,200}\\b($tools|agent)\\b" \
+  -e "\\b($verbs)[[:space:]]+(with|by|using|via|from|through)[[:space:]]+.{0,120}\\b($tools|agent)\\b" \
+  -e "\\bwith[[:space:]]+(the[[:space:]]+)?(help|assistance|aid|support)[[:space:]]+(of|from)[[:space:]]+.{0,40}\\b($tools|agent)\\b" \
+  -e "\\bpowered[[:space:]]+by[[:space:]]+.{0,40}\\b($tools)\\b" \
+  -e 'noreply@anthropic\.com' >/dev/null <<<"$message" || status=$?
+case "$status" in
+  0)
+    echo "commit-msg: AI or agent attribution is not allowed in commit messages." >&2
+    exit 1
+    ;;
+  1) exit 0 ;;
+  *)
+    echo "commit-msg: could not check the commit message." >&2
+    exit 1
+    ;;
+esac

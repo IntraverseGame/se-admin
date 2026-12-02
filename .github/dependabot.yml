@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    # The same 7-day cooldown as the npm ecosystem and `minimumReleaseAge`: a
+    # version is proposed only after it has been published that long.
+    cooldown:
+      default-days: 7
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Matches `minimumReleaseAge` in pnpm-workspace.yaml (7 days).
+    cooldown:
+      default-days: 7
