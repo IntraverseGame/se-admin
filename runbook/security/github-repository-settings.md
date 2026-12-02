@@ -104,7 +104,8 @@ Organization owners. A suspected compromise:
 - [`specs/security.md`](../../specs/security.md),
   [ADR-004](../../decisions/ADR-004-public-repo-hardening-and-content-policy.md)
 
-Last reviewed: 2026-12-02. The repository was created, the settings above were
-applied, and each was read back through the GitHub API. Still to confirm in the
+Last reviewed: 2026-12-02. The repository was created, and the settings above
+were applied and read back through the GitHub API, except the organization's
+two-factor requirement, which that API call cannot read. Still to confirm in the
 organization's own settings, by an organization owner: that two-factor
 authentication is required for the organization.
